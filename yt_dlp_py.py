@@ -4,12 +4,13 @@ import discord
 
 # noinspection SpellCheckingInspection
 ytdl_format_options = {
-    'format': 'bestaudio/best',
+    'format': "bestaudio/bestaudio*/best",
     'restrictfilenames': True,
     'noplaylist': True,
     'nocheckcertificate': True,
     'ignoreerrors': False,
     'logtostderr': False,
+    'cookiefile': 'cookies.txt',
     'quiet': True,
     'no_warnings': True,
     'default_search': 'auto',

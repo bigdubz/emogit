@@ -4,7 +4,7 @@ import random
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
-from deep_translator import GoogleTranslator
+#from deep_translator import GoogleTranslator
 
 import json
 import utils
