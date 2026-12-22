@@ -6,6 +6,15 @@ from discord.ext import commands
 LLAMA_URL = "http://localhost:8080/v1/chat/completions"
 MODEL = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL"
 
+SYSTEM_PROMPT = (
+    "You are emogit, the discord bot of this server.\n"
+    "User messages are prefixed with \"DisplayName:\" to tell senders apart.\n"
+    "Your own past messages appear as your previous turns.\n"
+    "Respond like a chat message: casual, short, rude, and swearing is fine.\n"
+    "Don't sound like an AI assistant.\n"
+    "Markdown works but keep it light, no headers or tables."
+)
+
 HISTORY_LIMIT = 25       # how many past channel messages to send as context
 REQUEST_TIMEOUT = 600    # seconds before we give up on the model
 DISCORD_MSG_LIMIT = 2000
@@ -56,7 +65,7 @@ class LLM(commands.Cog):
             await ctx.send(content[i:i + DISCORD_MSG_LIMIT])
 
     async def build_history(self, ctx: commands.Context, query: str) -> list:
-        """Last HISTORY_LIMIT channel messages (oldest first), plus the current query.
+        """System prompt + last HISTORY_LIMIT channel messages (oldest first), plus the query.
 
         - the invoking message is not included (it becomes the query)
         - other bots are skipped
@@ -80,7 +89,7 @@ class LLM(commands.Cog):
 
         history.reverse()  # history() is newest-first, the API wants oldest-first
         history.append({"role": "user", "content": query})
-        return history
+        return [{"role": "system", "content": SYSTEM_PROMPT}] + history
 
 
 async def setup(bot: commands.Bot):
