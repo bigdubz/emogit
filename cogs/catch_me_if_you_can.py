@@ -1,4 +1,5 @@
 import main
+import os
 import json
 import random
 import discord
@@ -317,7 +318,7 @@ def generate_game_id():
 async def delete_message(action: discord.Interaction):
     history = action.channel.history(limit=10)
     async for msg in history:
-        if msg.author.id == 1136467634355966015:
+        if msg.author.id == int(os.getenv('BOT_ID')):
             await msg.delete()
             return
 
