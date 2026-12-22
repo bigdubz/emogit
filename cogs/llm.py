@@ -34,7 +34,7 @@ class LLM(commands.Cog):
             "model": MODEL,
             "messages": messages,
             "stream": False,
-            "chat_template_kwargs": {"enable_thinking": False},
+            "reasoning_effort": "low",
         }
 
         async with ctx.typing():
